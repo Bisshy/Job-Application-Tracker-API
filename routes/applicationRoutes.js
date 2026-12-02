@@ -4,13 +4,18 @@ import {
   createApplication,
   updateApplication,
   deleteApplication,
+  getApplicationById,
 } from "../controllers/applicationController.js";
 
-import validateApplicationData from "../middleware/validateApplication.js";
+import {
+  validateApplicationData,
+  isValidId,
+} from "../middleware/validateApplication.js";
 
 const router = express.Router();
 
 router.get("/applications", getApplications);
+router.get("/applications/:id", isValidId, getApplicationById);
 router.post("/applications", validateApplicationData, createApplication);
 router.put("/applications/:id", updateApplication);
 router.delete("/applications/:id", deleteApplication);

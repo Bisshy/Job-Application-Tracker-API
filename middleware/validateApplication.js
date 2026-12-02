@@ -65,4 +65,13 @@ function validateApplicationData(req, res, next) {
   next();
 }
 
-export default validateApplicationData;
+function isValidId(req, res, next) {
+  const { id } = req.params;
+
+  if (typeof id !== "string" || !/^[0-9a-fA-F]{24}$/.test(id)) {
+    res.status(400).json({ message: "Invalid ID format" });
+    return;
+  }
+  next();
+}
+export { validateApplicationData, isValidId };

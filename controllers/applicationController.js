@@ -7,6 +7,16 @@ async function getApplications(req, res) {
   res.status(200).json(allApplications);
 }
 
+async function getApplicationById(req, res) {
+  const { id } = req.params;
+  const application = await Application.findById(id);
+  if (!application) {
+    res.status(404).json({ message: "Application does not exist!" });
+    return;
+  }
+  res.status(200).json(application);
+}
+
 async function createApplication(req, res) {
   const { companyName, jobTitle, location, status, salary, notes, isRemote } =
     req.body;
@@ -79,6 +89,7 @@ function deleteApplication(req, res) {
 
 export {
   getApplications,
+  getApplicationById,
   createApplication,
   updateApplication,
   deleteApplication,
