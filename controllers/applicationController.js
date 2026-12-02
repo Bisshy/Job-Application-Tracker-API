@@ -40,7 +40,22 @@ async function createApplication(req, res) {
   res.status(201).json({ message: "success", newApplication });
 }
 
-function updateApplication(req, res) {
+async function deleteApplication(req, res) {
+  const { id } = req.params;
+
+  const application = await Application.findByIdAndDelete(id);
+
+  if (!application) {
+    res.status(404).json({ message: "application not found" });
+    return;
+  }
+  res.status(200).json({
+    message: `application with the ${id} has been deleted`,
+    application,
+  });
+}
+
+/* function updateApplication(req, res) {
   const id = req.params.id;
   const { companyName, jobTitle, location } = req.body;
 
@@ -68,29 +83,12 @@ function updateApplication(req, res) {
   applications[applicationIndex] = updatedApplication;
 
   res.status(200).json({ updatedApplication });
-}
-
-function deleteApplication(req, res) {
-  const id = req.params.id;
-
-  const applicationIndex = applications.findIndex(
-    (application) => application.id === id,
-  );
-
-  if (applicationIndex === -1) {
-    res.status(404).json({ message: "application not found" });
-    return;
-  }
-
-  const [deletedApplication] = applications.splice(applicationIndex, 1);
-
-  res.status(200).json(deletedApplication);
-}
+} */
 
 export {
   getApplications,
   getApplicationById,
   createApplication,
-  updateApplication,
+  // updateApplication,
   deleteApplication,
 };

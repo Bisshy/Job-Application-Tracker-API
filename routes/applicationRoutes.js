@@ -2,7 +2,7 @@ import express from "express";
 import {
   getApplications,
   createApplication,
-  updateApplication,
+  // updateApplication,
   deleteApplication,
   getApplicationById,
 } from "../controllers/applicationController.js";
@@ -17,8 +17,8 @@ const router = express.Router();
 router.get("/applications", getApplications);
 router.get("/applications/:id", isValidId, getApplicationById);
 router.post("/applications", validateApplicationData, createApplication);
-router.put("/applications/:id", updateApplication);
-router.delete("/applications/:id", deleteApplication);
+// router.put("/applications/:id", updateApplication);
+router.delete("/applications/:id", isValidId, deleteApplication);
 /*application.get("/applications/:id", (req, res) => {
   const { id } = req.params;
   const { includeNotes } = req.query;
