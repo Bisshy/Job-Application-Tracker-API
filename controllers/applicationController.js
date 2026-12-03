@@ -55,40 +55,34 @@ async function deleteApplication(req, res) {
   });
 }
 
-/* function updateApplication(req, res) {
-  const id = req.params.id;
-  const { companyName, jobTitle, location } = req.body;
+async function updateApplication(req, res) {
+  const { id } = req.params;
 
-  if (!isValidApplication(req.body)) {
-    res.status(400).json({
-      message: "companyName, jobTitle and location must be non-empty strings",
-    });
-    return;
-  }
-  const applicationIndex = applications.findIndex(
-    (application) => application.id === id,
+  const options = {
+    returnDocument: "after",
+    runValidators: true,
+  };
+
+  const updateData = req.body;
+
+  const application = await Application.findByIdAndUpdate(
+    id,
+    updateData,
+    options,
   );
 
-  if (applicationIndex === -1) {
+  if (!application) {
     res.status(404).json({ message: "Application not found" });
     return;
   }
 
-  const updatedApplication = {
-    ...applications[applicationIndex],
-    companyName: companyName.trim(),
-    jobTitle: jobTitle.trim(),
-    location: location.trim(),
-  };
-  applications[applicationIndex] = updatedApplication;
-
-  res.status(200).json({ updatedApplication });
-} */
+  res.status(200).json({ message: "success", application });
+}
 
 export {
   getApplications,
   getApplicationById,
   createApplication,
-  // updateApplication,
+  updateApplication,
   deleteApplication,
 };
