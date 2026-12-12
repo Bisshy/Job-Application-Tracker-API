@@ -1,3 +1,4 @@
+import { application } from "express";
 import Application from "../models/Application.js";
 
 import isValidApplication from "../utils/validation.js";
@@ -79,10 +80,46 @@ async function updateApplication(req, res) {
   res.status(200).json({ message: "success", application });
 }
 
+async function replaceApplication(req, res) {
+  const { id } = req.params;
+
+  const existingApplication = await Application.findById(id);
+  if (!existingApplication) {
+    res.status(404).json({ message: "application not found" });
+    return;
+  }
+
+  const replacementData = {
+    ...req.body,
+    createdAt: existingApplication.createdAt,
+    updatedAt: new Date(),
+  };
+
+  const options = {
+    returnDocument: "after",
+    runValidators: true,
+    timestamps: false,
+  };
+
+  const application = await Application.findOneAndReplace(
+    { _id: id },
+    replacementData,
+    options,
+  );
+
+  if (!application) {
+    res.status(404).json({ message: "Application not found" });
+    return;
+  }
+
+  res.status(200).json({ message: "success", application });
+}
+
 export {
   getApplications,
   getApplicationById,
   createApplication,
   updateApplication,
+  replaceApplication,
   deleteApplication,
 };

@@ -5,6 +5,7 @@ import {
   updateApplication,
   deleteApplication,
   getApplicationById,
+  replaceApplication,
 } from "../controllers/applicationController.js";
 
 import {
@@ -24,7 +25,12 @@ router.patch(
   validateApplicationUpdate,
   updateApplication,
 );
-router.put("/applications/:id", updateApplication);
+router.put(
+  "/applications/:id",
+  isValidId,
+  validateApplicationData,
+  replaceApplication,
+);
 router.delete("/applications/:id", isValidId, deleteApplication);
 
 export default router;
