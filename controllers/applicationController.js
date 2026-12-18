@@ -85,7 +85,7 @@ async function replaceApplication(req, res) {
 
   const existingApplication = await Application.findById(id);
   if (!existingApplication) {
-    res.status(404).json({ message: "application not found" });
+    res.status(404).json({ message: "Application not found" });
     return;
   }
 
