@@ -2,6 +2,7 @@ import { application } from "express";
 import Application from "../models/Application.js";
 
 import isValidApplication from "../utils/validation.js";
+import { AppError } from "../middleware/errorHandler.js";
 
 async function getApplications(req, res) {
   const allApplications = await Application.find();
@@ -12,8 +13,7 @@ async function getApplicationById(req, res) {
   const { id } = req.params;
   const application = await Application.findById(id);
   if (!application) {
-    res.status(404).json({ message: "Application does not exist!" });
-    return;
+    throw new AppError("Application not found", 404);
   }
   res.status(200).json(application);
 }
