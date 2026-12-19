@@ -14,6 +14,8 @@ import {
   validateApplicationUpdate,
 } from "../middleware/validateApplication.js";
 
+import { AppError } from "../middleware/errorHandler.js";
+
 const router = express.Router();
 
 router.get("/applications", getApplications);
